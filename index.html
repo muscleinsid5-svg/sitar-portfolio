@@ -142,6 +142,18 @@
     box-shadow:none; transform:translate(2px,2px);
   }
   .btn-outline:hover{background:#e6e6e6;}
+  .btn-blue{
+    background:linear-gradient(90deg, var(--win-blue-a), var(--win-blue-b));
+    color:#fff;
+    border:2px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
+    box-shadow:2px 2px 0 rgba(0,0,0,.35);
+  }
+  .btn-blue:active{
+    border-color:var(--win-shadow) var(--win-hi) var(--win-hi) var(--win-shadow);
+    box-shadow:none; transform:translate(2px,2px);
+  }
+  .btn-blue:hover{filter:brightness(1.1);}
 
   .hero-side{
     border:1px solid var(--line);
@@ -149,17 +161,14 @@
     padding:26px;
     background:var(--bg-alt);
   }
+  .hero-col{display:flex; flex-direction:column;}
   .avatar{
     width:100%;
-    height:180px;
+    height:300px;
     object-fit:cover;
-    object-position:top;
-    border:3px solid var(--win-hi);
-    box-shadow:
-      inset -2px -2px 0 var(--win-shadow),
-      inset 2px 2px 0 var(--win-hi),
-      3px 3px 0 rgba(0,0,0,.5);
-    margin-bottom:20px;
+    object-position:top center;
+    margin-bottom:16px;
+    display:block;
   }
   .hero-side .stat{padding:16px 0; border-bottom:1px solid var(--line);}
   .hero-side .stat:last-child{border-bottom:none;}
@@ -414,14 +423,16 @@
         </div>
         <div class="cta-row">
           <a class="btn btn-solid" href="#work">View my work</a>
-          <a class="btn btn-outline" href="#contact">Message me</a>
+          <a class="btn btn-blue" href="#contact">Message me</a>
         </div>
       </div>
-      <div class="hero-side">
-        <img src="assets/sitar-avatar.png" alt="Stanislav — video editor" class="avatar">
-        <div class="stat"><b>500M+</b><span>views on edited videos</span></div>
-        <div class="stat"><b>9+ yrs</b><span>professional editing experience</span></div>
-        <div class="stat"><b>40M</b><span>subscribers at peak (LankyBox)</span></div>
+      <div class="hero-col">
+        <img src="assets/sitar-avatar-clean.png" alt="Stanislav — video editor" class="avatar">
+        <div class="hero-side">
+          <div class="stat"><b>500M+</b><span>views on edited videos</span></div>
+          <div class="stat"><b>9+ yrs</b><span>professional editing experience</span></div>
+          <div class="stat"><b>40M</b><span>subscribers at peak (LankyBox)</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -553,7 +564,7 @@
         <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 14</h3></div>
       </div>
       <div class="card">
-        <div class="thumb v embed"><iframe src="https://player.vimeo.com/video/1209815365" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="thumb v embed"><iframe src="https://player.vimeo.com/video/1209815365?h=554b4d416e" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 15</h3></div>
       </div>
     </div>
