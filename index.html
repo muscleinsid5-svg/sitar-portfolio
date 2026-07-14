@@ -6,7 +6,7 @@
 <title>Sitar — Video Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0a0a0d;
@@ -19,6 +19,12 @@
     --red:#e8432f;
     --yellow:#f5c242;
     --radius: 18px;
+    --win-face:#c0c0c0;
+    --win-shadow:#6b6b6b;
+    --win-hi:#ffffff;
+    --win-dark:#0a0a0a;
+    --win-blue-a:#0a3ea1;
+    --win-blue-b:#3f9eff;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
@@ -28,6 +34,7 @@
     font-family:'Inter', sans-serif;
     line-height:1.5;
     overflow-x:hidden;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 2 L4 20 L8.5 15.8 L11.2 21.6 L13.6 20.5 L11 14.8 L17 14.8 Z" fill="black" stroke="white" stroke-width="1.2"/></svg>') 4 2, auto;
   }
   a{color:inherit; text-decoration:none;}
   ul{list-style:none;}
@@ -99,24 +106,42 @@
   .tag{
     font-family:'JetBrains Mono', monospace;
     font-size:.76rem;
-    padding:8px 14px;
-    border:1px solid var(--line);
-    border-radius:999px;
-    color:var(--muted);
+    padding:7px 13px;
+    background:var(--win-face);
+    color:#0a0a0a;
+    border:2px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
   }
   .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
   .btn{
     font-family:'Inter', sans-serif;
     font-weight:600;
     font-size:.94rem;
-    padding:15px 26px;
-    border-radius:12px;
+    padding:14px 26px;
     display:inline-flex; align-items:center; gap:8px;
   }
-  .btn-solid{background:var(--yellow); color:#0a0a0d;}
+  .btn-solid{
+    background:var(--yellow); color:#0a0a0d;
+    border:2px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
+    box-shadow:2px 2px 0 rgba(0,0,0,.35);
+  }
+  .btn-solid:active{
+    border-color:var(--win-shadow) var(--win-hi) var(--win-hi) var(--win-shadow);
+    box-shadow:none; transform:translate(2px,2px);
+  }
   .btn-solid:hover{background:#fff;}
-  .btn-outline{border:1px solid var(--line); color:var(--text);}
-  .btn-outline:hover{border-color:var(--text);}
+  .btn-outline{
+    background:var(--win-face); color:#0a0a0a;
+    border:2px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
+    box-shadow:2px 2px 0 rgba(0,0,0,.35);
+  }
+  .btn-outline:active{
+    border-color:var(--win-shadow) var(--win-hi) var(--win-hi) var(--win-shadow);
+    box-shadow:none; transform:translate(2px,2px);
+  }
+  .btn-outline:hover{background:#e6e6e6;}
 
   .hero-side{
     border:1px solid var(--line);
@@ -125,11 +150,16 @@
     background:var(--bg-alt);
   }
   .avatar{
-    width:84px; height:84px;
-    border-radius:50%;
+    width:100%;
+    height:180px;
     object-fit:cover;
-    border:2px solid var(--yellow);
-    margin-bottom:18px;
+    object-position:top;
+    border:3px solid var(--win-hi);
+    box-shadow:
+      inset -2px -2px 0 var(--win-shadow),
+      inset 2px 2px 0 var(--win-hi),
+      3px 3px 0 rgba(0,0,0,.5);
+    margin-bottom:20px;
   }
   .hero-side .stat{padding:16px 0; border-bottom:1px solid var(--line);}
   .hero-side .stat:last-child{border-bottom:none;}
@@ -175,6 +205,48 @@
   }
   @media (prefers-reduced-motion:reduce){ .timeline .playhead{animation:none; left:20%;} }
 
+  /* ---------- WIN95 TITLE BAR DIVIDER ---------- */
+  .winbar-wrap{padding:0 32px; margin:50px 0 40px;}
+  .winbar{
+    max-width:1240px; margin:0 auto;
+    display:flex; align-items:center; gap:10px;
+    height:36px;
+    padding:0 6px 0 8px;
+    background:var(--win-face);
+    border:2px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
+    box-shadow: 2px 2px 0 rgba(0,0,0,.35);
+  }
+  .winbar-title{
+    flex:1;
+    height:24px;
+    background:linear-gradient(90deg, var(--win-blue-a), var(--win-blue-b));
+    display:flex; align-items:center; gap:8px;
+    padding:0 8px;
+  }
+  .winbar-icon{
+    width:12px; height:12px; background:var(--yellow);
+    border:1px solid #000;
+    flex-shrink:0;
+  }
+  .winbar-title span{
+    font-family:'Press Start 2P', monospace;
+    font-size:.6rem;
+    color:#fff;
+    letter-spacing:.02em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .winbar-controls{display:flex; gap:4px;}
+  .winbar-controls i{
+    width:16px; height:16px;
+    background:var(--win-face);
+    border:1px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
+    display:block;
+  }
+
   /* ---------- SECTION HEADS ---------- */
   section{padding:20px 0 90px;}
   .head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:40px; flex-wrap:wrap;}
@@ -209,10 +281,11 @@
     position:relative; z-index:2;
     font-family:'JetBrains Mono', monospace;
     font-size:.7rem;
-    background:rgba(10,10,13,.55);
-    border:1px solid rgba(244,242,236,.25);
-    padding:5px 10px;
-    border-radius:999px;
+    background:var(--win-face);
+    color:#0a0a0a;
+    border:2px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
+    padding:4px 9px;
   }
   .thumb .play{
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
@@ -254,11 +327,18 @@
 
   /* ---------- VERTICAL ROW ---------- */
   .scroll-row{
-    display:flex; gap:18px; overflow-x:auto; padding-bottom:10px;
+    display:flex; gap:22px; overflow-x:auto; padding-bottom:14px;
     scrollbar-width:thin;
   }
-  .scroll-row .card{flex:0 0 210px;}
-  .scroll-row .thumb.v{padding:14px;}
+  .scroll-row .card{flex:0 0 320px;}
+  .scroll-row .thumb.v{padding:16px;}
+  .scroll-row::-webkit-scrollbar{height:16px;}
+  .scroll-row::-webkit-scrollbar-track{background:var(--win-face); border:1px solid var(--win-shadow);}
+  .scroll-row::-webkit-scrollbar-thumb{
+    background:var(--win-face);
+    border:2px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
+  }
 
   /* ---------- PROCESS / FAQ ---------- */
   .faq{border-top:1px solid var(--line);}
@@ -403,6 +483,13 @@
   </section>
 
   <!-- AI VFX / VERTICAL -->
+  <div class="winbar-wrap">
+    <div class="winbar">
+      <div class="winbar-title"><span class="winbar-icon"></span><span>AI_VFX.EXE</span></div>
+      <div class="winbar-controls"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
   <section id="vfx" class="wrap">
     <div class="head">
       <h2>AI VFX & shorts</h2>
@@ -473,9 +560,16 @@
   </section>
 
   <!-- ARCHIVED SHORTS — LANKYBOX -->
+  <div class="winbar-wrap">
+    <div class="winbar">
+      <div class="winbar-title"><span class="winbar-icon"></span><span>SHORTS.EXE</span></div>
+      <div class="winbar-controls"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
   <section id="shorts" class="wrap">
     <div class="head">
-      <h2>LankyBox — shorts</h2>
+      <h2>LankyBox Shorts</h2>
       <p>Vertical edits cut for LankyBox's Shorts feed.</p>
     </div>
     <div class="scroll-row">
@@ -511,6 +605,13 @@
   </section>
 
   <!-- OWN CHANNEL — SITAR -->
+  <div class="winbar-wrap">
+    <div class="winbar">
+      <div class="winbar-title"><span class="winbar-icon"></span><span>SITAR_CHANNEL.EXE</span></div>
+      <div class="winbar-controls"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
   <section id="sitar" class="wrap">
     <div class="head">
       <h2>SITAR — own channel</h2>
@@ -533,6 +634,13 @@
   </section>
 
   <!-- EDUCATIONAL / COSMOS ELEMENTARY -->
+  <div class="winbar-wrap">
+    <div class="winbar">
+      <div class="winbar-title"><span class="winbar-icon"></span><span>EDUCATIONAL.EXE</span></div>
+      <div class="winbar-controls"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
   <section id="educational" class="wrap">
     <div class="head">
       <h2>Educational — Cosmos Elementary</h2>
@@ -572,6 +680,13 @@
   </div>
 
   <!-- PROCESS -->
+  <div class="winbar-wrap">
+    <div class="winbar">
+      <div class="winbar-title"><span class="winbar-icon"></span><span>PROCESS.EXE</span></div>
+      <div class="winbar-controls"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
   <section id="process" class="wrap">
     <div class="head">
       <h2>Process</h2>
@@ -598,17 +713,26 @@
   </section>
 
   <!-- CONTACT -->
+  <div class="winbar-wrap">
+    <div class="winbar">
+      <div class="winbar-title"><span class="winbar-icon"></span><span>CONTACT.EXE</span></div>
+      <div class="winbar-controls"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
   <footer id="contact" class="wrap">
     <p class="eyebrow" style="justify-content:center;">Let's cut something great</p>
     <h2>Got a project<br>in mind?</h2>
-    <a class="btn btn-solid" href="https://t.me/sitar" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn btn-solid" href="https://telegram.me/sitar" target="_blank" rel="noopener">Telegram</a>
     <a class="btn btn-outline" href="https://wa.me/79956872543" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-outline" href="mailto:sitarsky.editing@gmail.com">Email</a>
 
     <div class="foot-links">
       <span>© 2026 Sitar — Video Editor</span>
       <span>
-        <a href="https://t.me/sitar" target="_blank" rel="noopener">Telegram</a> &nbsp;·&nbsp;
+        <a href="https://telegram.me/sitar" target="_blank" rel="noopener">Telegram</a> &nbsp;·&nbsp;
         <a href="https://wa.me/79956872543" target="_blank" rel="noopener">WhatsApp</a> &nbsp;·&nbsp;
+        <a href="mailto:sitarsky.editing@gmail.com">sitarsky.editing@gmail.com</a> &nbsp;·&nbsp;
         <a href="#">Instagram @sitar.edits</a> &nbsp;·&nbsp;
         <a href="#">Behance</a>
       </span>
