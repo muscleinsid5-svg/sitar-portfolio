@@ -85,7 +85,7 @@
 
   /* ---------- HERO ---------- */
   .hero{padding:180px 0 90px; position:relative;}
-  .hero-grid{display:grid; grid-template-columns:1.3fr .7fr; gap:60px; align-items:end;}
+  .hero-grid{display:grid; grid-template-columns:1.3fr .7fr; gap:60px; align-items:start;}
   .hero h1{
     font-size:clamp(2.6rem, 5.4vw, 4.6rem);
     font-weight:900;
@@ -161,12 +161,12 @@
     padding:26px;
     background:var(--bg-alt);
   }
-  .hero-col{display:flex; flex-direction:column;}
+  .hero-col{display:flex; flex-direction:column; padding-top:6px;}
   .avatar{
-    width:100%;
+    width:78%;
     height:auto;
     display:block;
-    margin-bottom:16px;
+    margin:0 auto 16px;
   }
   .hero-side .stat{padding:16px 0; border-bottom:1px solid var(--line);}
   .hero-side .stat:last-child{border-bottom:none;}
