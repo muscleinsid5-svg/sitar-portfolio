@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/vault",
+      "destination": "https://sitar.notion.site/ТВОЙ-ОПУБЛИКОВАННЫЙ-АДРЕС",
+      "permanent": false
+    }
+  ]
+}
