@@ -260,6 +260,26 @@
   .head h2{font-size:clamp(1.8rem, 3vw, 2.6rem); font-weight:800;}
   .head p{color:var(--muted); max-width:380px; font-size:.95rem;}
 
+  .swipe-hint{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.76rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--muted);
+    margin-bottom:16px;
+  }
+  .swipe-arrow{
+    display:inline-block;
+    animation: nudge-right 1.4s ease-in-out infinite;
+  }
+  @keyframes nudge-right{
+    0%, 100%{transform:translateX(0);}
+    50%{transform:translateX(6px);}
+  }
+  @media (prefers-reduced-motion:reduce){ .swipe-arrow{animation:none;} }
+  @media (min-width:1024px){ .swipe-hint{display:none;} }
+
   /* ---------- HORIZONTAL WORK GRID ---------- */
   .grid-h{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
   .grid-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px;}
@@ -350,6 +370,37 @@
     cursor:zoom-in;
   }
   .grid-3{align-items:start;}
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:1000;
+    background:rgba(5,5,7,.92);
+    display:flex; align-items:center; justify-content:center;
+    padding:40px;
+    opacity:0; pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .lightbox.active{opacity:1; pointer-events:auto;}
+  .lightbox img{
+    max-width:100%; max-height:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+    transform:scale(.85);
+    transition:transform .3s ease;
+    border-radius:4px;
+  }
+  .lightbox.active img{transform:scale(1);}
+  .lightbox-close{
+    position:absolute; top:24px; right:28px;
+    width:40px; height:40px;
+    background:var(--win-face);
+    border:2px solid;
+    border-color:var(--win-hi) var(--win-shadow) var(--win-shadow) var(--win-hi);
+    font-family:'JetBrains Mono', monospace;
+    font-size:1.1rem;
+    color:#0a0a0a;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
   .thumb iframe{width:100%; height:100%; border:0; position:relative; z-index:1;}
   .thumb video{width:100%; height:100%; object-fit:cover; display:block; position:relative; z-index:1; background:#000;}
   .thumb.embed::after{display:none;}
@@ -533,6 +584,7 @@
       <h2>Reels / Shorts / TikToks</h2>
       <p>Vertical edits — LankyBox Shorts and personal reels.</p>
     </div>
+    <div class="swipe-hint"><span>Swipe right for more</span><span class="swipe-arrow">→</span></div>
     <div class="scroll-row">
       <div class="card">
         <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/KfIyDF7fBZg" title="AI Ads and Animations" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
@@ -574,26 +626,26 @@
     <div class="subgroup">
       <div class="subgroup-label">Concept &amp; Shorts</div>
       <div class="grid-3">
-        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_44_20.png" target="_blank" rel="noopener">
+        <div class="card" onclick="openLightbox('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_44_20.png')">
           <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_44_20.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Campaign visual</h3></div>
-        </a>
-        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_27_37.png" target="_blank" rel="noopener">
+        </div>
+        <div class="card" onclick="openLightbox('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_27_37.png')">
           <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_27_37.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Brand board</h3></div>
-        </a>
-        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_00_17.png" target="_blank" rel="noopener">
+        </div>
+        <div class="card" onclick="openLightbox('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_00_17.png')">
           <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_00_17.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Visual identity</h3></div>
-        </a>
-        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_08_04.png" target="_blank" rel="noopener">
+        </div>
+        <div class="card" onclick="openLightbox('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_08_04.png')">
           <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_08_04.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Product shot</h3></div>
-        </a>
-        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2018_13_38.png" target="_blank" rel="noopener">
+        </div>
+        <div class="card" onclick="openLightbox('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2018_13_38.png')">
           <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2018_13_38.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Campaign model board</h3></div>
-        </a>
+        </div>
         <div class="card">
           <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/jEfOCGfOsJs" title="Auren commercial 01" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
           <div class="meta"><p class="cat">Auren</p><h3>Commercial 01</h3></div>
@@ -606,7 +658,7 @@
     </div>
 
     <div class="subgroup">
-      <div class="subgroup-label">Commercial Film</div>
+      <div class="subgroup-label">Commercial Ad</div>
       <div class="card">
         <div class="thumb embed"><iframe src="https://www.youtube.com/embed/LmoNzV7TEzU" title="Auren commercial 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
         <div class="meta"><p class="cat">Auren</p><h3>Commercial 02</h3></div>
@@ -776,7 +828,25 @@
       videos.forEach(function(v){ observer.observe(v); });
     }
   })();
+
+  function openLightbox(url){
+    var lb = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    img.src = url;
+    lb.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    var lb = document.getElementById('lightbox');
+    lb.classList.remove('active');
+    document.body.style.overflow = '';
+  }
 </script>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+  <img id="lightbox-img" src="" alt="">
+</div>
 
 </body>
 </html>
