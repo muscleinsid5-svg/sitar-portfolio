@@ -261,16 +261,18 @@
   .head p{color:var(--muted); max-width:380px; font-size:.95rem;}
 
   .swipe-hint{
-    display:flex; align-items:center; gap:8px;
+    display:flex; align-items:center; gap:10px;
     font-family:'JetBrains Mono', monospace;
-    font-size:.76rem;
+    font-size:1rem;
+    font-weight:700;
     text-transform:uppercase;
     letter-spacing:.08em;
-    color:var(--muted);
-    margin-bottom:16px;
+    color:var(--yellow);
+    margin-bottom:18px;
   }
   .swipe-arrow{
     display:inline-block;
+    font-size:1.2rem;
     animation: nudge-right 1.4s ease-in-out infinite;
   }
   @keyframes nudge-right{
@@ -385,7 +387,7 @@
     max-width:100%; max-height:100%;
     box-shadow:0 20px 60px rgba(0,0,0,.6);
     transform:scale(.85);
-    transition:transform .3s ease;
+    transition:transform .3s ease, opacity .2s ease;
     border-radius:4px;
   }
   .lightbox.active img{transform:scale(1);}
@@ -832,9 +834,11 @@
   function openLightbox(url){
     var lb = document.getElementById('lightbox');
     var img = document.getElementById('lightbox-img');
-    img.src = url;
+    img.style.opacity = '0';
     lb.classList.add('active');
     document.body.style.overflow = 'hidden';
+    img.onload = function(){ img.style.opacity = '1'; };
+    img.src = url;
   }
   function closeLightbox(){
     var lb = document.getElementById('lightbox');
