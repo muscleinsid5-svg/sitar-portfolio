@@ -262,6 +262,26 @@
 
   /* ---------- HORIZONTAL WORK GRID ---------- */
   .grid-h{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .grid-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px;}
+  @media (max-width:900px){ .grid-3{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .grid-3{grid-template-columns:1fr;} }
+  .subgroup{margin-bottom:44px;}
+  .subgroup:last-child{margin-bottom:0;}
+  .subgroup-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.76rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+  }
+  .subgroup-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
   @media (max-width:760px){ .grid-h{grid-template-columns:1fr;} .hero-grid{grid-template-columns:1fr;} }
 
   .card{
@@ -398,7 +418,7 @@
     <div class="logo">SITAR<span>.</span></div>
     <ul class="navlinks">
       <li><a href="#work">Work</a></li>
-      <li><a href="#vfx">AI Works</a></li>
+      <li><a href="#shorts">Shorts</a></li>
       <li><a href="#process">Process</a></li>
     </ul>
     <a class="nav-cta" href="#contact">Message me →</a>
@@ -492,83 +512,6 @@
     </div>
   </section>
 
-  <!-- AI VFX / VERTICAL -->
-  <div class="winbar-wrap">
-    <div class="winbar">
-      <div class="winbar-title"><span class="winbar-icon"></span><span>AI_VFX.EXE</span></div>
-      <div class="winbar-controls"><i></i><i></i><i></i></div>
-    </div>
-  </div>
-
-  <section id="vfx" class="wrap">
-    <div class="head">
-      <h2>AI Works</h2>
-      <p>Generative shots and effects built with Higgsfield, Kling and Seedance — cut for vertical.</p>
-    </div>
-    <div class="scroll-row">
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/BEEBLE%20VFX.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 01</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/topa%20sketches.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 02</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/DS%203D.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 03</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/dostavka.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 04</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/minecraft%20pov.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 05</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/my%20AI%201.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 06</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/old%20city.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 07</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/old%20city_3%20scenes.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 08</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/spider%20mult%20scene.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 09</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/topa%20lab.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 10</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/topa%20monstr.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 11</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><video class="vfx-video" src="https://zbwqtzk9t7onqlvx.public.blob.vercel-storage.com/topa%20rrow.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 12</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><iframe src="https://player.vimeo.com/video/1209804886?h=1679e17346" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 13</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><iframe src="https://player.vimeo.com/video/1209813464?h=54a1b3318c" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 14</h3></div>
-      </div>
-      <div class="card">
-        <div class="thumb v embed"><iframe src="https://player.vimeo.com/video/1209815365?h=554b4d416e" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="meta"><p class="cat">AI VFX</p><h3>AI VFX 15</h3></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ARCHIVED SHORTS — LANKYBOX -->
   <div class="winbar-wrap">
     <div class="winbar">
@@ -579,8 +522,8 @@
 
   <section id="shorts" class="wrap">
     <div class="head">
-      <h2>LankyBox Shorts</h2>
-      <p>Vertical edits cut for LankyBox's Shorts feed.</p>
+      <h2>Reels / Shorts / TikToks</h2>
+      <p>Vertical edits — LankyBox Shorts and personal reels.</p>
     </div>
     <div class="scroll-row">
       <div class="card">
@@ -610,6 +553,77 @@
       <div class="card">
         <div class="thumb v embed"><iframe src="https://player.vimeo.com/video/1209787829?h=165e301574" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <div class="meta"><p class="cat">Shorts</p><h3>Short 07</h3></div>
+      </div>
+      <div class="card">
+        <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/KfIyDF7fBZg" title="Short 08" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="meta"><p class="cat">Shorts</p><h3>Short 08</h3></div>
+      </div>
+      <div class="card">
+        <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/MoU_d1BeRX8" title="Short 09" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="meta"><p class="cat">Shorts</p><h3>Short 09</h3></div>
+      </div>
+      <div class="card">
+        <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/zYBIaI1oGHE" title="Short 10" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="meta"><p class="cat">Shorts</p><h3>Short 10</h3></div>
+      </div>
+      <div class="card">
+        <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/avPbv7YLdW0" title="Short 11" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="meta"><p class="cat">Shorts</p><h3>Short 11</h3></div>
+      </div>
+      <div class="card">
+        <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/YP_ejZWU2Vc" title="Short 12" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="meta"><p class="cat">Shorts</p><h3>Short 12</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUREN COMMERCIAL -->
+  <div class="winbar-wrap">
+    <div class="winbar">
+      <div class="winbar-title"><span class="winbar-icon"></span><span>AUREN_COMMERCIAL.EXE</span></div>
+      <div class="winbar-controls"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <section id="auren" class="wrap">
+    <div class="head">
+      <h2>Auren — Commercial</h2>
+      <p>Brand campaign work for Auren Eau de Parfum — visuals, identity and product film.</p>
+    </div>
+
+    <div class="subgroup">
+      <div class="subgroup-label">Concept &amp; Identity</div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="thumb photo" style="background-image:url('assets/auren-campaign.png')"></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Campaign visual</h3></div>
+        </div>
+        <div class="card">
+          <div class="thumb photo" style="background-image:url('assets/auren-brandboard.png')"></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Brand board</h3></div>
+        </div>
+        <div class="card">
+          <div class="thumb photo" style="background-image:url('assets/auren-identity.png')"></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Visual identity</h3></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subgroup">
+      <div class="subgroup-label">Commercial</div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/jEfOCGfOsJs" title="Auren commercial 01" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Commercial 01</h3></div>
+        </div>
+        <div class="card">
+          <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/LmoNzV7TEzU" title="Auren commercial 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Commercial 02</h3></div>
+        </div>
+        <div class="card">
+          <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/9Tc9H5zYLko" title="Auren commercial 03" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Commercial 03</h3></div>
+        </div>
       </div>
     </div>
   </section>
