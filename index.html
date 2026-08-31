@@ -342,6 +342,14 @@
   .meta .views{font-family:'JetBrains Mono', monospace; font-size:.78rem; color:var(--muted); margin-top:4px;}
   a.card{cursor:pointer;}
   .thumb.photo{background-size:cover; background-position:center;}
+  .thumb.photo.contain{
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-color:#fff;
+    cursor:zoom-in;
+  }
+  .grid-3{align-items:start;}
   .thumb iframe{width:100%; height:100%; border:0; position:relative; z-index:1;}
   .thumb video{width:100%; height:100%; object-fit:cover; display:block; position:relative; z-index:1; background:#000;}
   .thumb.embed::after{display:none;}
@@ -564,46 +572,44 @@
     </div>
 
     <div class="subgroup">
-      <div class="subgroup-label">Concept &amp; Identity</div>
+      <div class="subgroup-label">Concept &amp; Shorts</div>
       <div class="grid-3">
-        <div class="card">
-          <div class="thumb photo" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_44_20.png')"></div>
+        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_44_20.png" target="_blank" rel="noopener">
+          <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_44_20.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Campaign visual</h3></div>
-        </div>
-        <div class="card">
-          <div class="thumb photo" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_27_37.png')"></div>
+        </a>
+        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_27_37.png" target="_blank" rel="noopener">
+          <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_27_37.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Brand board</h3></div>
-        </div>
-        <div class="card">
-          <div class="thumb photo" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_00_17.png')"></div>
+        </a>
+        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_00_17.png" target="_blank" rel="noopener">
+          <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_00_17.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Visual identity</h3></div>
-        </div>
-        <div class="card">
-          <div class="thumb photo" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_08_04.png')"></div>
+        </a>
+        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_08_04.png" target="_blank" rel="noopener">
+          <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2017_08_04.png')"></div>
           <div class="meta"><p class="cat">Auren</p><h3>Product shot</h3></div>
+        </a>
+        <a class="card" href="assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2018_13_38.png" target="_blank" rel="noopener">
+          <div class="thumb photo contain" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2018_13_38.png')"></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Campaign model board</h3></div>
+        </a>
+        <div class="card">
+          <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/jEfOCGfOsJs" title="Auren commercial 01" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Commercial 01</h3></div>
         </div>
         <div class="card">
-          <div class="thumb photo" style="background-image:url('assets/ChatGPT%20Image%2011%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2018_13_38.png')"></div>
-          <div class="meta"><p class="cat">Auren</p><h3>Campaign model board</h3></div>
+          <div class="thumb v embed"><iframe src="https://www.youtube.com/embed/9Tc9H5zYLko" title="Auren commercial 03" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="meta"><p class="cat">Auren</p><h3>Commercial 03</h3></div>
         </div>
       </div>
     </div>
 
     <div class="subgroup">
-      <div class="subgroup-label">Commercial</div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="thumb embed"><iframe src="https://www.youtube.com/embed/jEfOCGfOsJs" title="Auren commercial 01" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <div class="meta"><p class="cat">Auren</p><h3>Commercial 01</h3></div>
-        </div>
-        <div class="card">
-          <div class="thumb embed"><iframe src="https://www.youtube.com/embed/LmoNzV7TEzU" title="Auren commercial 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <div class="meta"><p class="cat">Auren</p><h3>Commercial 02</h3></div>
-        </div>
-        <div class="card">
-          <div class="thumb embed"><iframe src="https://www.youtube.com/embed/9Tc9H5zYLko" title="Auren commercial 03" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <div class="meta"><p class="cat">Auren</p><h3>Commercial 03</h3></div>
-        </div>
+      <div class="subgroup-label">Commercial Film</div>
+      <div class="card">
+        <div class="thumb embed"><iframe src="https://www.youtube.com/embed/LmoNzV7TEzU" title="Auren commercial 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="meta"><p class="cat">Auren</p><h3>Commercial 02</h3></div>
       </div>
     </div>
   </section>
