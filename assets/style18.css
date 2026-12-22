@@ -1,0 +1,52 @@
+#deck .featureFilm{text-align:center;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+#deck .featureFilm .featured{margin:18px 0 0;width:100%;text-align:center}
+#deck .featureFilm .stats{justify-content:center;text-align:center}
+#deck .science .art.own .featureFilm .cover.horizontal{width:100%;margin:0}
+#deck .science .featureFilm .featured{background:#0b203ad9;padding:6px}
+#deck .film .copy h3 span{display:inline-block;padding-left:.15em}
+#home #reelAlert{position:absolute;right:2.25%;top:3.4%;z-index:5;display:flex;align-items:center;justify-content:center;gap:14px;background:#091936;color:#fff8e7;border:2px solid #edf6ff;border-radius:6px;box-shadow:4px 4px #081333;padding:0 16px;min-height:46px;font:400 clamp(19px,1.6vw,26px) var(--pixel);transition:translate .25s}
+#home #reelAlert span{font:16px Arial;color:#fff}
+#home #reelAlert:hover{translate:0 -3px;background:#152956}
+#home #reelAlert i,#home #reel:before{content:'';display:inline-block;width:11px;height:11px;background:#ff303e;border-radius:50%;box-shadow:0 0 8px #ff3147}
+@keyframes beacon{0%,100%{box-shadow:0 0 0 0 #ff284b88,0 0 6px #ff3046}55%{background:#ff7771;box-shadow:0 0 0 7px #ff294400,0 0 14px 3px #ff173e}}
+@media(prefers-reduced-motion:no-preference){html:not(.still) #home #reelAlert i,html:not(.still) #home #reel:before{animation:beacon 1.55s ease-in-out infinite}}
+@media(min-width:741px){
+#home #reel{display:none}
+#home .heroBtns .viewWork{background:#fff4d4}
+#home .finder{height:min(79%,530px);translate:0 8%}
+#home #picture{width:min(49%,30svh,335px)}
+}
+@media(max-width:740px){
+#home #reelAlert,#home .heroBtns .viewWork{display:none}
+#home #reel{gap:9px;background:#081936;color:white;border:1px solid white}
+}
+#deck .shorts .copy h3 i{font-size:.57em;line-height:1;margin:.28em auto .36em;text-shadow:2px 2px #171229}
+@media(max-width:740px){#deck .shorts .copy h3 i{font-size:.86em;margin:0 .11em}#deck .shorts .copy h3{font-size:8.15vw}}
+#deck .project .art.pair{animation:none!important;clip-path:none}
+#deck .project .art.pair .cover{animation:none!important;transform-origin:50% 55%}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) #deck .pair:not(.showPair) .cover{scale:0}
+ html:not(.still) #deck .project .art.pair.showPair .cover{animation:growClip .65s cubic-bezier(.18,.78,.22,1) both!important}
+ html:not(.still) #deck .project .art.pair.showPair .cover:last-child{animation-delay:.16s!important;animation-duration:.71s!important}
+ html:not(.still) #report:not([hidden]){animation:growClip .44s cubic-bezier(.16,.84,.24,1) both}
+}
+@keyframes growClip{from{scale:0}to{scale:1}}
+#report .platforms button,#report .platforms button:hover,#report .platforms button[aria-pressed=true]{background:transparent;box-shadow:none;color:#c3c8ce}
+#report .platforms button[aria-pressed=true],#report .platforms button:hover{color:white}
+#report .platforms button[aria-pressed=true]{border-color:var(--hot)}
+#report{transition:none;opacity:1;transform:none}
+#about .heading,#about .heading h2{text-align:center;width:100%;justify-content:center;max-width:none}
+#contact h2 em{background:var(--sun);background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block;padding-bottom:.12em}
+.hero1 #home .intro h1.mark span,.hero2 #home .intro h1.mark span{background:linear-gradient(177deg,#fff 15%,#fff8d9 56%,#ffcf63 97%);background-clip:text;color:transparent;filter:drop-shadow(0 4px #081950) drop-shadow(0 1px 7px #102b6a)}
+#home .spriteLayer{z-index:1}
+#home .deskgrid{position:relative;z-index:2}
+#screen .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:inline-size}
+.confetti i{display:none;position:absolute;top:77%;width:1.05%;height:3.3%;border-radius:1px}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .confetti.go i{display:block;animation:launch var(--duration) var(--delay) linear both}
+}
+@keyframes launch{
+ 0%{transform:translate(0,0) rotate(0);scale:0;animation-timing-function:ease-out}
+ 36%{transform:translate(calc(var(--x)*.73),var(--y)) rotate(calc(var(--spin)*.38));scale:1;animation-timing-function:ease-in}
+ 100%{transform:translate(var(--x),22cqw) rotate(var(--spin));scale:.68}
+}

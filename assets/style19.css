@@ -1,0 +1,32 @@
+body[data-tone="1"]{--title:linear-gradient(176deg,#fffbe8 17%,#ffbe91 60%,#ff6963 91%)}
+body[data-tone="2"]{--title:linear-gradient(115deg,#a3ffdf 5%,#feffed 48%,#ffe579 97%)}
+body[data-tone="3"]{--title:linear-gradient(173deg,#ffadca 4%,#ffe6e7 41%,#fff 52%,#cda0ff 95%)}
+body[data-tone="4"]{--title:linear-gradient(180deg,#ff853d 8%,#ffeb78 38%,#fffdd0 50%,#fff 51%,#fff 95%)}
+body[data-tone="5"]{--title:linear-gradient(105deg,#ff8f82 0%,#fff4db 47%,#77fce6 93%)}
+body.hero1 #home .intro h1.mark{font-size:min(8vw,12.2svh,135px);margin:2svh 0 1.3svh!important}
+body.hero1 #home .intro h1.mark span{background:var(--title);background-clip:text;color:transparent;filter:drop-shadow(0 4px #071848)}
+#home .intro{translate:0 -3.2svh}
+#home .intro p{max-width:none;margin:2.65svh 0 1.7svh}
+#home .intro h2{font-size:min(4.15vw,6.55svh,76px)}
+.hero1 #home .intro h2 em{margin-top:.18em;line-height:1.09;padding-bottom:.09em}
+.hero1 #home .intro em i{inset:-.025em -.115em -.075em;border-color:#79baff}
+.hero1 #home .intro em i:before,.hero1 #home .intro em i:after{background-size:6px 6px}
+#sunset{position:absolute;left:1.2%;top:15.1%;width:97.6%;height:83.6%;object-fit:cover;object-position:61% 50%;display:block}
+#rider{width:clamp(57px,6.3vw,104px)}
+#deck .science .featureFilm .featured{background:none;padding:0;margin-top:22px}
+#about .heading h2,#about .heading h2 em{font:400 min(7vw,116px)/1.1 var(--pixel)}
+@keyframes selectText{0%,9%{clip-path:inset(-6px 102% -6px -6px)}27%,88%{clip-path:inset(-6px -6px -6px -6px)}100%{clip-path:inset(-6px -6px -6px 102%)}}
+@keyframes ding{0%,88%,100%{rotate:0deg;translate:0}90%{rotate:-2.2deg;translate:-2px -2px}92%{rotate:2.2deg;translate:2px}94%{rotate:-1.45deg;translate:-1px}96%{rotate:1deg;translate:1px}98%{rotate:-.4deg}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) #home .intro em i{animation:selectText 5.8s ease-in-out infinite}
+ html:not(.still) #home :is(#reelAlert,#reel):not(:hover):not(:focus-visible){animation:ding 6.7s ease-in-out -3s infinite}
+}
+@media(max-width:740px){
+ body.hero1 #home .intro h1.mark{font-size:min(12.5vw,6.5svh);margin:8px auto!important}
+ #home .intro{translate:none}
+ #home .intro p{margin:12px auto 7px;font-size:clamp(12px,3.7vw,16px)}
+ #home .intro h2{font-size:min(7.1vw,3.6svh)}
+ #rider{width:clamp(41px,12vw,56px)}
+ #about .heading h2,#about .heading h2 em{font-size:10vw}
+}
+.hero1 #home .intro em i{bottom:-.145em} @media(max-width:740px){#home .intro p{margin-top:16px}}

@@ -1,4 +1,31 @@
 {
+  "rewrites": [
+    {
+      "source": "/ai",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/motion",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lankybox",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shorts",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sitar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/showreel",
+      "destination": "/index.html"
+    }
+  ],
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/vault",

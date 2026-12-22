@@ -1,0 +1,39 @@
+#home #reelAlert,#home #reel{background:#cf182a;color:white}
+#home #reelAlert:hover,#home #reel:hover{background:#b60b22}
+#home #reelAlert i,#home #reel:before{background:#34ff81;box-shadow:0 0 0 1.5px #14352b,0 0 8px #42ff8d}
+@keyframes beacon{
+ 0%,100%{background:#29ef74;box-shadow:0 0 0 1.5px #133932,0 0 0 1px #51ff9b88}
+ 55%{background:#a0ffb6;box-shadow:0 0 0 1.5px #133932,0 0 0 7px #41ff8700,0 0 12px #48ff92}
+}
+body.hero1 #home .intro h1.mark{font-size:min(8.8vw,13.5svh,147px);margin:1.65svh 0 1svh!important}
+@media(min-width:741px){
+ body.hero1 #home .intro h1.mark span{translate:-.071em 0}
+ #home .intro h2>span,#home .intro h2 em{translate:-.021em 0}
+ #home .intro p,#home .intro .label{margin-left:-.025em}
+ #home #picture{width:min(53%,32.7svh,366px)}
+ #home .dock{top:var(--dock-top,86%);bottom:auto;translate:0 0}
+}
+@media(max-width:740px){
+ body.hero1 #home .intro h1.mark{font-size:min(14vw,7.3svh);margin:7px auto!important}
+ #home #picture{width:min(55%,24.5svh,224px)}
+ #home .dock{top:var(--dock-top,87%);bottom:auto;translate:0 0}
+ #home .intro p{margin-top:24px}
+ #home .intro em i b:after{width:13px}
+}
+@media(max-width:740px) and (max-height:735px){
+ #home #picture{width:min(52%,22svh,175px)}
+}
+.hero1 #home .intro em i{border:0;pointer-events:none;animation:none!important}
+.hero1 #home .intro em i:before,.hero1 #home .intro em i:after{content:none}
+#home .intro em i b{position:absolute;top:0;left:0;width:100%;height:100%;outline:1px solid #85c3ff}
+#home .intro em i b:before{content:"";position:absolute;inset:-3px;--dot:linear-gradient(#fff,#fff);background:var(--dot) top left,var(--dot) top center,var(--dot) top right,var(--dot) bottom left,var(--dot) bottom center,var(--dot) bottom right,var(--dot) center left,var(--dot) center right;background-size:6px 6px;background-repeat:no-repeat}
+#home .intro em i b:after{content:"";position:absolute;left:100%;top:100%;width:clamp(17px,1.85vw,32px);aspect-ratio:16/22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 22' shape-rendering='crispEdges'%3E%3Cpath fill='%23071330' d='M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v1h-6v2h1v2h1v2H9v1H7v-2H6v-2H5v-2H4v1H3v1H2v1H0Z'/%3E%3Cpath fill='white' d='M1 2h1v1h2v2h2v2h2v2h2v2h2v2h1v1H8v2h1v2h1v2H8v-1H7v-2H6v-2H4v1H3v1H1Z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(1px 2px 0 #06102566)}
+@keyframes dragSelect{
+ 0%,5%,100%{width:0;height:0}
+ 30%,80%{width:100%;height:100%}
+}
+@keyframes arrive{from{translate:-15px 15px;opacity:0}to{translate:0;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) #home .intro em i b{animation:dragSelect 4s cubic-bezier(.42,0,.38,1) .42s infinite both}
+ html:not(.still) #home .intro em i b:after{animation:arrive .42s ease-out both}
+}
