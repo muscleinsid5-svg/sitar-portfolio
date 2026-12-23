@@ -700,7 +700,7 @@ function makeSitar(canvas,w,h){
 })();
 
 
-;const clipReel=clips.push({id:'wkAMOJelhjs',title:'SITAR showreel',img:src.photo})-1;
+;const clipReel=clips.push({id:'Efoh-e4emEs',title:'SITAR showreel',img:src.photo})-1;
 function showReel(){
  routeTo(5);
  display('<article class="video"><div class="movie"><button class="watchHere" data-index="'+clipReel+'">'+thumb(clipReel)+'</button></div><a target="_blank" rel="noopener" class="line" href="'+watch(clips[clipReel])+'">Watch on YouTube ↗</a></article>','SITAR · Showreel','case reel');
