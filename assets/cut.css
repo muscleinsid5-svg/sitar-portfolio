@@ -106,7 +106,7 @@ body .nav .small,#home .heroBtns a,#home #reel{border-radius:2px;box-shadow:3px 
 #deck .science .art .cover{outline:2px solid #67d9e5;box-shadow:10px 10px #148295}
 .inter .reveal h2{font:400 min(6.6vw,104px)/.96 var(--press);text-transform:uppercase;max-width:9ch;color:#ff9459}
 .inter .proof b{font:400 min(4vw,70px) var(--pixel);color:#ffe1ae}
-#process,#process .pin{background:#050607}
+
 @media(min-width:741px){.processGrid h2{font:400 min(4vw,74px)/1.04 var(--pixel);color:#dbeeff}}
 #about{position:relative;background:#f8edcf;box-shadow:0 0 0 100vmax #f8edcf;clip-path:inset(0 -100vmax);color:#101631;padding-block:8vw}
 #about .heading h2{font:400 min(10vw,155px)/.94 var(--press);text-transform:uppercase;color:#151633}
@@ -189,12 +189,12 @@ body .words blockquote{font:400 clamp(22px,1.95vw,34px)/1.2 var(--book);color:#f
 #contact .social a,#contact label,#contact .options button,#contact input,#contact textarea,#contact .delivery a,#contact .dict button{font:400 17px var(--book)}
 body .stats b{font-family:var(--pixel)}
 @media(min-width:741px){
-#deck .film{margin-inline:calc((100% - 99vw)/2);padding-inline:calc((99vw - 100%)/2);min-height:clamp(515px,76svh,875px)}
+#deck .film{min-height:clamp(515px,76svh,875px)}
 #deck .film .copy{padding-left:2%}
 #deck .film .art.ugc .vertical{translate:0 9%}
 #deck .film .art.ugc{padding-right:3%}
-#deck .project:not(.film){box-shadow:0 16px 0 #070e1c}
-#deck .science{margin-inline:calc((100% - 99vw)/2);padding-inline:calc((99vw - 100%)/2);min-height:clamp(515px,76svh,875px)}
+
+#deck .science{min-height:clamp(515px,76svh,875px)}
 #deck .science .orbit{width:min(60%,980px);left:0}
 #deck .science .art{padding-left:2%}
 #deck .motion .copy p{font-size:clamp(16px,1.47vw,23px)}

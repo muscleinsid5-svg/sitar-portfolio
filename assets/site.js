@@ -62,9 +62,9 @@ function unroute(){
 }
 function currentRoute(){return local?location.hash.slice(2):location.pathname.slice(1).replace(/\/$/,'')}
 
-const projects=[["LankyBox", "YouTube / Long-form", "Over four years with the team, I edited gaming shows, challenges and comedy videos, and helped develop new formats", "wide", [7, 0, 2, 4, 3, 1, 5, 6, 8, 9], ["How I edited the episodes", "With daily uploads, I usually had one day to edit a 20–25 minute episode. I checked the team’s notes for moments that had to stay and picked the strongest scenes when we needed a shorter cut", "I synced camera angles for unboxings and Guess the Price, and matched OBS recordings to the original videos for reactions. I handled graphics, sound design and the final checks"]], ["Motion Design", "Animation / Personal concepts", "Animated scenes for YouTube, from merch reveals to short story sequences featuring channel characters", "duo", [20, 21], ["How I built the scenes", "I storyboarded the key poses and worked out how long each needed to read. Every beat in the Cleetus scene builds to one punchline. In the heist, each prop appears just as it becomes relevant to the plan"]], ["Reels / TikToks", "Vertical / Social", "I edit Reels, TikToks and Shorts for creators who speak to camera or record voiceovers. I also turn moments from longer videos into standalone stories", "short", [10, 13, 14, 23], ["How I edit for vertical screens", "For talking-head clips, I build the cut around the speaker’s delivery. For voiceovers, I match visuals to each phrase. When I turn a longer episode into a short, I keep enough context for a new viewer to follow the idea from the first few seconds"]], ["AI Work", "AI / Ads & visual effects", "I use AI for product ads, UGC-style videos and visual effects, including shots that would be difficult or expensive to film", "ugc", [18, 19, 22, 11, 12], ["How I put a shot together", "For an ad, I start with how the product should look on screen. For VFX, I use the original footage as my reference. I match lighting, perspective and motion, then check how the shot plays alongside the surrounding footage"]], ["SITAR", "Personal / Science & games", "This is where I got my start on YouTube. I explored science through video games and earned a Silver Play Button. The channel peaked at 137K subs", "own", [15, 16, 17], ["How I structured an episode", "I’d open with a game mechanic that caught my attention, break down how it worked, then return to the same shot so viewers could spot where the science ended and the fiction began"]]];
+const projects=[["LankyBox", "YouTube / Long-form", "In four years at LankyBox, I became lead editor and pitched two new formats. During that time, the channel grew from 20M to 40M subscribers", "wide", [7, 0, 2, 4, 3, 1, 5, 6, 8, 9], ["How I edited the episodes", "With daily uploads, I usually had one day to edit a 20–25 minute episode. I checked the team’s notes for moments that had to stay and picked the strongest scenes when we needed a shorter cut", "I synced camera angles for unboxings and Guess the Price, and matched OBS recordings to the original videos for reactions. I handled graphics, sound design and the final checks"]], ["Motion Design", "Animation / Personal concepts", "Animated scenes for YouTube, from merch reveals to short story sequences featuring channel characters", "duo", [20, 21], ["How I built the scenes", "I storyboarded the key poses and worked out how long each needed to read. Every beat in the Cleetus scene builds to one punchline. In the heist, each prop appears just as it becomes relevant to the plan"]], ["Reels / TikToks", "Vertical / Social", "I edit Reels, TikToks and Shorts for creators who speak to camera or record voiceovers. I also turn moments from longer videos into standalone stories", "short", [10, 13, 14, 23], ["How I edit for vertical screens", "For talking-head clips, I build the cut around the speaker’s delivery. For voiceovers, I match visuals to each phrase. When I turn a longer episode into a short, I keep enough context for a new viewer to follow the idea from the first few seconds"]], ["AI Work", "AI / Ads & visual effects", "I use AI for product ads, UGC-style videos and visual effects, including shots that would be difficult or expensive to film", "ugc", [18, 19, 22, 11, 12], ["How I put a shot together", "For an ad, I start with how the product should look on screen. For VFX, I use the original footage as my reference. I match lighting, perspective and motion, then check how the shot plays alongside the surrounding footage"]], ["SITAR", "Personal / Science & games", "This is where I got my start on YouTube. I explored science through video games and earned a Silver Play Button. The channel peaked at 137K subs", "own", [15, 16, 17], ["How I structured an episode", "I’d open with a game mechanic that caught my attention, break down how it worked, then return to the same shot so viewers could spot where the science ended and the fiction began"]]];
 const notes={"7": "There was no shot-by-shot VFX brief. I came up with ways to bring the props to life and added 3D characters to the scene so viewers could see exactly what the host was reacting to", "0": "There are two sides to every joke here. I used music and visual cues to play up the prankster’s delight, then cut to his friend slowly losing patience", "2": "Seven hours of footage, one day to edit. I cut and checked the full playthrough in time for it to go live on launch day. It went on to reach over 9 million views", "4": "My most-viewed LankyBox edit, with over 10 million views. The drawings and the hosts’ reactions carried the jokes. I gave viewers a beat to take in each sketch before cutting to the reaction", "3": "The brief was to introduce new merch through a prank. I cut footage from several locations into one story, from the setup to the friend’s reaction, and worked with the VFX artist who created the pool of milk", "1": "When Mom talks over a song, you need to hear both the joke and the lyric that prompted it. I balanced her voice against the music and timed each reaction to the track", "5": "For the intro, I recreated a location from the game and composited the hosts into it using green-screen footage. During gameplay, I left quiet stretches between scares so the tension could build again", "6": "With a whole orchestra of monsters on screen, it’s easy to lose track of who’s singing. I cut to the music and used quick punch-ins and graphics to pick out each soloist", "8": "One of the unboxings I pitched. Two cameras, one table. I picked the strongest reactions across takes, cut between faces and close-ups of the toys, and tracked graphics to the objects as they moved", "9": "Each stage of the prank got its own soundtrack. I switched music as the teasing turned into an outburst and gave selected shots a hidden-camera look", "15": "How much power would the portal gun from Portal 2 need? Could a black hole supply it?", "16": "I use familiar scenes from The Matrix to explore the idea that our world might be a simulation", "17": "I compare the headcrabs in Half-Life with real parasites that change their hosts’ behavior", "18": "What would a luxury fragrance campaign look like without a studio shoot? I used soft lighting and controlled camera moves to give the product the look of a live-action perfume commercial", "19": "", "22": "", "20": "A merch integration concept for Flamingo. I built the reveal around Cleetus’s personality and sense of humor so it would feel like part of a regular episode", "21": "The team keeps failing until one character shows up with a plan. I designed this insert to run under the host’s narration, showing what went wrong and how the team plans to pull it off as the host explains the rules", "10": "Highlights from six months of editing YouTube Shorts for LankyBox. I cut between the setup and the hosts’ reactions, using sound and graphics to make each joke land on a phone screen", "11": "Ten animations, ten different styles. We can develop a look for your channel and use it for cartoon sequences, custom B-roll or a visual explanation that moves the story forward", "12": "A missing camera angle, a new background or a character in a live-action shot. I use AI and compositing to build those elements into footage you already have", "13": "A number is easier to grasp when you see it grow. I animate text, charts and illustrations in time with your voice so viewers can follow the idea, even on a small screen", "14": "A silent ad for a productivity app. The animation walks viewers through the interface, showing how Taskflow helps organize tasks without relying on narration", "23": "A short trailer for the English-language science channel. I cut the opening to give viewers a glimpse of the episode before the full explanation begins"};
-const intros=["I worked my way up to lead video editor at LankyBox. Over my four years on the team, I edited an average of four long-form episodes a week. At a time when nearly every upload was gameplay, I pitched two live-action formats, Guess the Price and Unboxing, and edited the first episodes of both</p><p class=\"context\">A typical gameplay upload got around 500,000 views at the time. Many episodes in the new formats passed 2 million", "Personal concepts inspired by Flamingo and VanossGaming. I created both sequences from scratch in After Effects", "I shape the opening seconds, time captions and animation to the delivery, and give jokes room to land", "I developed both Auren videos as part of a commissioned concept, handling everything from the initial idea to the final edit. The animation and VFX studies that follow are personal experiments", "An archive of my Russian-language episodes from 2017 to 2022. I no longer publish on this channel"];
+const intros=["During my four years at LankyBox, the channel grew from about 20M to 40M subscribers. I worked my way up to lead editor and averaged four long-form edits a week. At a time when nearly every upload was gameplay, I pitched two live-action formats, Guess the Price and Unboxing, and edited the first episodes of both</p><p class=\"context\">A typical gameplay upload got around 500,000 views at the time. Many episodes of the new formats drew 2–3 million views", "Personal concepts inspired by Flamingo and VanossGaming. I created both sequences from scratch in After Effects", "I shape the opening seconds, time captions and animation to the delivery, and give jokes room to land", "I developed both Auren videos as part of a commissioned concept, handling everything from the initial idea to the final edit. The animation and VFX studies that follow are personal experiments", "An archive of my Russian-language episodes from 2017 to 2022. I no longer publish on this channel"];
 const num=v=>v.toLocaleString('en-US'),fmt=i=>i.stats?'<div class="stats"><span><b>'+num(i.stats[0])+'</b> views</span><span><i class="heart" aria-hidden="true">♥</i> '+num(i.stats[1])+' likes</span></div>' : '';
 const watch=i=>'https://www.youtube.com/watch?v='+i.id,img=(s,alt='')=>'<img loading="lazy" decoding="async" src="'+s+'" alt="'+alt+'">';
 
@@ -261,6 +261,8 @@ function transition(){
  desk.style.transform=dive?'translate3d(0,'+shift*dive+'px,0) scale('+size+')':'none';
  const open=still?0:smooth((t-.105)/.325);
  glass.style.setProperty('--rise',((1-open)*101)+'%');
+ hero.style.visibility=!still&&t>=.89?'hidden':'';
+ glass.classList.toggle('covered',open===1);
  hero.style.pointerEvents=open>.6?'none':'';
  work.style.visibility=still||open>0?'visible':'hidden';
  if(still||t>=.89||open===0){
@@ -453,7 +455,7 @@ function timeline(full){
  }
 }
 let reportProgress=0;let sample=[1248000,81500,11400,78624,2183,1872];pixelPortrait();const slides=$$('.project');
-function motion(){document.documentElement.classList.toggle('still',still);$('#mute').textContent=still?'▷  Resume':'Ⅱ  Pause';$('#mute').title=still?'Resume motion':'Pause motion';$('#mute').setAttribute('aria-label',$('#mute').title);prevP=-1;if(still){cursor=null;magnet();slides.forEach(el=>{el.style.transform='';el.style.filter=''})}}
+function motion(){document.documentElement.classList.toggle('still',still);$('#mute').textContent=still?'▷  Resume':'Ⅱ  Pause';$('#mute').title=still?'Resume motion':'Pause motion';$('#mute').setAttribute('aria-label',$('#mute').title);prevP=-1;if(still){cursor=null;magnet();slides.forEach(el=>{el.style.filter=''})}}
 motion();$('#mute').onclick=()=>{const before=land.getBoundingClientRect().top, y=scrollY;
  still=!still;lens=null;motion();resetTilt();
  const after=land.getBoundingClientRect().top;
@@ -474,9 +476,10 @@ function frame(now){
  timeline(prevP)
 }
  if(!short.matches&&!still&&scrollY>innerHeight*1.2&&rect.top>0){
- const tops=slides.map(s=>s.getBoundingClientRect().top);
- slides.slice(0,-1).forEach((el,i)=>{let d=clamp(1-(tops[i+1]-tops[i])/el.offsetHeight);el.style.transform='scale('+(1-d*.045)+')';el.style.filter='brightness('+(1-d*.55)+')'})
- }else slides.forEach(el=>{el.style.transform='';el.style.filter=''})
+ const pinTop=parseFloat(getComputedStyle(slides[0]).top);
+ const tops=slides.map(s=>Math.max(pinTop,s.getBoundingClientRect().top));
+ slides.slice(0,-1).forEach((el,i)=>{let d=clamp(1-(tops[i+1]-tops[i])/el.offsetHeight);el.style.filter=d?'brightness('+(1-d*.55)+') opacity('+(1-smooth((d-.8)/.2))+')':''})
+ }else slides.forEach(el=>{el.style.filter=''})
  }
  if(!still)magnet()
  }
@@ -700,7 +703,7 @@ function makeSitar(canvas,w,h){
 })();
 
 
-;const clipReel=clips.push({id:'Efoh-e4emEs',title:'SITAR showreel',img:src.photo})-1;
+;const clipReel=clips.push({id:'te0WeUtDCM4',title:'SITAR showreel',img:src.photo})-1;
 function showReel(){
  routeTo(5);
  display('<article class="video"><div class="movie"><button class="watchHere" data-index="'+clipReel+'">'+thumb(clipReel)+'</button></div><a target="_blank" rel="noopener" class="line" href="'+watch(clips[clipReel])+'">Watch on YouTube ↗</a></article>','SITAR · Showreel','case reel');
@@ -756,9 +759,12 @@ function links(){
  for(const a of $$('.delivery a')){a.target='_blank';a.rel='noopener'}
 }
 brief.addEventListener('input',links);brief.addEventListener('click',e=>{if(e.target.closest('.delivery')){stopMic();links()}},true);links();
-const drafts=["Hi Sitar! I’d like to try a paid edit of the first minute of my video. My channel is [link] and the footage is [link]. What would it cost and when could you deliver it?", "Hi Sitar! I’m looking for a regular editor for [channel link]. We publish [format] [frequency]. Each episode runs about [length] minutes. Could you take this on starting [date]?", ""];
-let draftIndex=2;
-const draftButtons=[$('#trial'),$('#call'),$('#ownBrief')];
+const drafts=["Hi Sitar! I’d like to try a paid edit of the first minute of my video. My channel is [link] and the footage is [link]. What would it cost and when could you deliver it?", "Hi Sitar! I’m looking for a regular editor for [channel link]. We publish [format] [frequency]. Each episode runs about [length] minutes. Could you take this on starting [date]?",
+ "Hi Sitar! Could you review this video [link]? I’m aiming for [goal] and would especially like your feedback on [section or question].",
+ "Hi Sitar! I’d like a content audit of [link]. My audience is [audience]. I’d like to understand [question] and decide what to try next.",
+ "Hi Sitar! I’d like to discuss [a new format or regular feedback on drafts]. Here’s my channel [link]. I could use help with [question].", ""];
+let draftIndex=drafts.length-1;
+const draftButtons=$$('#brief .options button');
 draftButtons.forEach((button,i)=>{
  button.setAttribute('aria-pressed',String(i===draftIndex));
  button.onclick=()=>{
@@ -768,10 +774,17 @@ draftButtons.forEach((button,i)=>{
  draftIndex=i;briefInput.value=drafts[i];links();
  draftButtons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
  }
- briefInput.focus();
+ briefInput.focus({preventScroll:true});
  }
 });
 
+$$('#consulting [data-brief]').forEach(link=>{
+ link.onclick=()=>{
+   const target=document.getElementById(link.dataset.brief);
+   target.click();
+   brief.scrollIntoView({block:'center',behavior:still?'instant':'smooth'});
+ };
+});
 if(!local)fetch('/api/contact',{cache:'no-store'}).then(r=>r.json()).then(r=>{
  if(r.ready===true){enabled=true;reply.required=true;send.textContent='Send brief →';how.textContent='I’ll reply by email or message with scope, timing and a quote.'}
 }).catch(()=>{});
