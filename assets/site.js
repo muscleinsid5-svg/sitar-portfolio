@@ -510,7 +510,7 @@ speech.onclick=()=>{
  }catch{micEnd();manualMic()}
 };
 window.addEventListener('pagehide',stopMic);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()});
-const briefText=()=>[briefInput.value.trim(),brief.elements.name.value.trim(),brief.elements.reply.value.trim()].filter(Boolean).join('\n\n');
+const briefText=()=>['Hi Sitar!',projectSummary(),brief.elements.name.value.trim(),replyAddress()].filter(Boolean).join('\n\n');
 $('#copyBrief').onclick=async()=>{stopMic();if(!briefInput.value.trim()){briefInput.focus();msg.textContent='Write a short brief first.';return}
  try{await navigator.clipboard.writeText(briefText());msg.textContent='Brief copied. Paste it into email or chat.'}
  catch{briefInput.focus();briefInput.select();msg.textContent='Text selected. Use your keyboard to copy.'}};
@@ -758,33 +758,95 @@ function links(){
  $('#mail').href='mailto:sitarsky.editing@gmail.com?subject=Editing%20project&body='+query;
  for(const a of $$('.delivery a')){a.target='_blank';a.rel='noopener'}
 }
-brief.addEventListener('input',links);brief.addEventListener('click',e=>{if(e.target.closest('.delivery')){stopMic();links()}},true);links();
-const drafts=["Hi Sitar! I’d like to try a paid edit of the first minute of my video. My channel is [link] and the footage is [link]. What would it cost and when could you deliver it?", "Hi Sitar! I’m looking for a regular editor for [channel link]. We publish [format] [frequency]. Each episode runs about [length] minutes. Could you take this on starting [date]?",
- "Hi Sitar! Could you review this video [link]? I’m aiming for [goal] and would especially like your feedback on [section or question].",
- "Hi Sitar! I’d like a content audit of [link]. My audience is [audience]. I’d like to understand [question] and decide what to try next.",
- "Hi Sitar! I’d like to discuss [a new format or regular feedback on drafts]. Here’s my channel [link]. I could use help with [question].", ""];
-let draftIndex=drafts.length-1;
-const draftButtons=$$('#brief .options button');
-draftButtons.forEach((button,i)=>{
- button.setAttribute('aria-pressed',String(i===draftIndex));
- button.onclick=()=>{
- stopMic();
- if(i!==draftIndex){
- drafts[draftIndex]=briefInput.value;
- draftIndex=i;briefInput.value=drafts[i];links();
- draftButtons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+const serviceButtons=$$('#services button'),contacts=$$('#channels button');
+const scope=$('#scope'),qty=$('#quantity'),budget=$('#budget'),footage=$('#footage');
+const ranges={
+ short:[100,250,500],edit:[250,500,1000],motion:[300,750,1500],monthly:[500,1500,3000],review:[100,250,500],test:[50,100,200]
+};
+const topics=[
+ ['Finished length','30–60 seconds','What’s the hook? Who’s watching?'],
+ ['Episode length','10–20 minutes','Tell me about your channel, style and deadline'],
+ ['Animation length','15 seconds','What should the animation explain or show?'],
+ ['Shots or duration','3 shots, 10 seconds','Describe the shot or effect you have in mind'],
+ ['Content to review','One video or a channel','What would you like to improve?'],
+ ['Scope','One campaign','Describe the project and what you need']
+];
+const defaults=['One project','Ongoing edits','Paid 1-minute test'];
+const consultationTypes=['Video review','Channel audit','Creative direction','Ongoing feedback'];
+let service=-1,channel=0;
+const replyValues=['','','',''],savedScopes={},savedFields={};
+function pressed(buttons,n){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))}
+function chooseChannel(n){
+ replyValues[channel]=reply.value;channel=n;pressed(contacts,n);
+ const [label,hint,type,auto]=[
+ ['Email address','you@example.com','email','email'],
+ ['Instagram username','@yourname','text','off'],
+ ['WhatsApp number','+1 555 123 4567','tel','tel'],
+ ['Telegram username','@yourname','text','off']
+ ][n];
+ $('#replyLabel').textContent=label;reply.type=type;reply.placeholder=hint;reply.autocomplete=auto;reply.value=replyValues[n];links()
+}
+function replyAddress(){
+ const value=reply.value.trim();
+ return value&&channel?contacts[channel].textContent+': '+value:value
+}
+function projectSummary(){
+ const parts=[];
+ if(service>=0){
+  parts.push('Service: '+serviceButtons[service].textContent,scope.value);
+  if(qty.value.trim())parts.push($('#quantityLabel').textContent+': '+qty.value.trim());
+  if(budget.value)parts.push($('#budgetLabel').textContent.replace(' (USD, optional)',' (USD)')+': '+budget.value);
+  if(footage.value.trim())parts.push('Link: '+footage.value.trim())
  }
- briefInput.focus({preventScroll:true});
- }
+ return [...parts,'',briefInput.value.trim()].join('\n').trim()
+}
+function updateScope(){
+ const regular=['Ongoing edits','Ongoing feedback'].includes(scope.value),test=scope.value==='Paid 1-minute test';
+ const [label,example,prompt]=topics[service];
+ $('#quantityLabel').textContent=regular?(service===4?'Drafts per month':'Videos per month'):service===4&&scope.selectedIndex===2?'Planned format':label;
+ qty.placeholder=regular?'4 per month':service===4&&scope.selectedIndex===2?'A weekly series':example;
+ briefInput.placeholder=prompt;
+ const mode=regular?'monthly':test?'test':['short','edit','motion','motion','review','edit'][service];
+ const [a,b,c]=ranges[mode];
+ $('#budgetLabel').textContent='Budget per '+(regular?'month':test?'test':service===4?'consultation':'project')+ ' (USD, optional)';
+ budget.replaceChildren(new Option('Not sure yet — let’s discuss',''),...[('Under $'+a),'$'+a+' – $'+b,'$'+b+' – $'+c,'$'+c+'+'].map(x=>new Option(x,x)));
+ const restored=savedFields[service+'/'+scope.value]||{};
+ qty.value=restored.qty||'';budget.value=restored.budget||'';
+ savedScopes[service]=scope.selectedIndex;links()
+}
+function chooseService(i,option){
+ if(service===i && option===undefined)return;
+ service=i;pressed(serviceButtons,i);
+ $('#details30').hidden=false;
+ scope.replaceChildren(...(i===4?consultationTypes:i<2?defaults:defaults.slice(0,2)).map(x=>new Option(x,x)));
+ scope.selectedIndex=option??savedScopes[i]??0;
+ $('#scopeLabel').textContent=i===4?'Consulting service':'Project type';
+ updateScope()
+}
+serviceButtons.forEach((b,i)=>b.onclick=()=>chooseService(i));
+contacts.forEach((b,i)=>b.onclick=()=>chooseChannel(i));
+scope.onchange=updateScope;
+budget.addEventListener('change',links);
+brief.addEventListener('input',e=>{
+ if([qty,budget].includes(e.target))savedFields[service+'/'+scope.value]={qty:qty.value,budget:budget.value};
+ links()
 });
-
+brief.addEventListener('click',e=>{if(e.target.closest('.delivery')){stopMic();links()}},true);
+function resetChoices(){
+ service=-1;pressed(serviceButtons,-1);$('#details30').hidden=true;
+ replyValues.fill('');reply.value='';chooseChannel(0);
+ for(const store of [savedFields,savedScopes])Object.keys(store).forEach(k=>delete store[k]);
+ briefInput.placeholder='What are you making? Type or use Voice…'
+}
 $$('#consulting [data-brief]').forEach(link=>{
  link.onclick=()=>{
-   const target=document.getElementById(link.dataset.brief);
-   target.click();
-   brief.scrollIntoView({block:'center',behavior:still?'instant':'smooth'});
- };
+  chooseService(4,['reviewVideo','auditContent','consultation','ongoing'].indexOf(link.dataset.brief));
+  scope.focus({preventScroll:true});
+  brief.scrollIntoView({block:'start',behavior:still?'instant':'smooth'})
+ }
 });
+links();
+
 if(!local)fetch('/api/contact',{cache:'no-store'}).then(r=>r.json()).then(r=>{
  if(r.ready===true){enabled=true;reply.required=true;send.textContent='Send brief →';how.textContent='I’ll reply by email or message with scope, timing and a quote.'}
 }).catch(()=>{});
@@ -797,9 +859,9 @@ brief.onsubmit=async e=>{
  }
  send.disabled=true;msg.textContent='Sending…';
  try{
- const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(brief))),signal:AbortSignal.timeout(15000)});
+ const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:brief.elements.name.value,reply:replyAddress(),website:brief.elements.website.value,project:projectSummary()}),signal:AbortSignal.timeout(15000)});
  if(!r.ok||!(await r.json()).ok)throw Error();
- msg.textContent='Thanks! Your brief was sent.';brief.reset();drafts[draftIndex]="";links()
+ msg.textContent='Thanks! Your brief was sent.';brief.reset();resetChoices();links()
  }catch{msg.textContent='Delivery could not be confirmed. Your text is still here. Try Telegram or WhatsApp below.'}
  finally{send.disabled=false}
 };

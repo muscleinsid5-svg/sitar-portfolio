@@ -90,3 +90,58 @@ body.hero1 #home .intro h1.mark{width:min(27vw,39svh,435px)!important;margin:1.5
 @media(max-width:740px){
  body.hero1 #home .intro .pitch{max-width:31ch}
 }
+
+#about .fieldnotes{grid-template-columns:1fr 1.65fr 1fr;align-items:start;gap:24px}
+.software{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;margin-top:10px}
+.software span{display:grid;justify-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.software img{object-fit:contain}
+.software img[src$=".jpg"]{border-radius:22%}
+#faq{display:grid;grid-template-columns:32% 1fr;padding-block:clamp(60px,8vw,120px);align-items:start}
+#faq h2{color:#ffcd87;font-size:clamp(48px,6vw,90px)}
+#faq details{border-bottom:1px solid #30405a}
+#faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:clamp(19px,1.65vw,27px);padding:20px 0;line-height:1.25}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary:after{content:"+";color:var(--hot);font:26px Arial}
+#faq details[open] summary:after{content:"−"}
+#faq details[open] summary{color:#ffab80}
+#faq p{max-width:57ch;margin:0 30px 24px 0}
+#contact{padding-top:45px}
+#brief{scroll-margin-top:90px;min-width:0;display:grid;gap:18px}
+#brief fieldset,#brief legend{border:0;padding:0;margin:0;min-width:0}
+#brief .choices,#brief .briefPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+#brief .choices{margin-top:10px}
+#brief #channels{grid-template-columns:repeat(4,minmax(0,1fr))}
+#brief .choices button{color:#dceaff;min-height:46px;background:#14243e;border:1px solid transparent;border-radius:5px;padding:7px 4px;font:inherit;font-size:clamp(14px,1.12vw,18px);line-height:1.25}
+#brief .choices button:hover{background:#233954}
+#brief .choices button[aria-pressed=true]{color:#081225;background:#ff966e}
+#brief legend,#brief label{color:#f5f7ff;font:inherit;font-size:17px;letter-spacing:normal;margin:0;display:flex;flex-direction:column;justify-content:end;gap:6px;min-width:0}
+#brief select,#brief input,#brief textarea{color-scheme:dark;border:1px solid #455977;background:#0d1b30;color:white;font:16px/1.35 Arial,sans-serif;padding:11px 10px;width:100%;min-width:0;border-radius:5px;margin:0;min-height:46px}
+#brief :is(input,textarea,select,button):focus-visible{outline:2px solid #8ccfff;outline-offset:2px}
+#brief ::placeholder{color:#aebfd4}
+#details30{display:grid;gap:16px}
+#brief #msg,#brief #how{margin:0;line-height:1.35}
+#brief .dict{margin:0}
+#brief .delivery{display:flex;flex-wrap:wrap;gap:5px 22px}
+#brief .delivery a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+@media(max-width:1080px){
+ #about .fieldnotes{grid-template-columns:1fr 1fr}
+ #about .fieldnotes>div:nth-child(2){grid-column:1/-1;grid-row:2}
+ #brief #channels{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+ #about .fieldnotes,#faq{grid-template-columns:1fr}
+ #faq{gap:14px}
+ #contact{padding-top:0}
+ #brief .briefPair{grid-template-columns:1fr;gap:15px}
+ #brief .choices button{font-size:15px}
+ .software{gap:14px 20px}
+}
+
+
+@media(min-width:741px) and (max-width:1000px){
+ #brief .briefPair{grid-template-columns:1fr}
+}
+#brief :is(.dict button,.delivery a){min-height:44px}
+#brief #budget{font-size:16px}
+#brief #send{min-height:48px}
+#brief #send:disabled{opacity:.65}
